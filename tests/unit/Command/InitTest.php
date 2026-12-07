@@ -19,15 +19,14 @@ use Symfony\Component\Console\Application;
 class InitTest extends \Test\TestCase {
 	/** @var Migration */
 	private Migration $migration;
-	/** @var Init */
-	private Init $initCommand;
+	private CommandTester $commandTester;
 
 	protected function setUp(): void {
 		$this->migration = $this->createMock(Migration::class);
 
-		$this->initCommand = new Init($this->migration);
-		$this->initCommand->setApplication(new Application());
-		$this->commandTester = new CommandTester($this->initCommand);
+		$initCommand = new Init($this->migration);
+		$initCommand->setApplication(new Application());
+		$this->commandTester = new CommandTester($initCommand);
 	}
 
 	public function testMigrate(): void {

@@ -22,16 +22,15 @@ class VerifyTest extends \Test\TestCase {
 	private Migration $migration;
 	/** @var Storage */
 	private Storage $storage;
-	/** @var Verify */
-	private Verify $verifyCommand;
+	private CommandTester $commandTester;
 
 	protected function setUp(): void {
 		$this->migration = $this->createMock(Migration::class);
 		$this->storage = $this->createMock(Storage::class);
 
-		$this->verifyCommand = new Verify($this->migration, $this->storage);
-		$this->verifyCommand->setApplication(new Application());
-		$this->commandTester = new CommandTester($this->verifyCommand);
+		$verifyCommand = new Verify($this->migration, $this->storage);
+		$verifyCommand->setApplication(new Application());
+		$this->commandTester = new CommandTester($verifyCommand);
 	}
 
 	public function testMigrate(): void {

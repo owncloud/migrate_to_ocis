@@ -19,15 +19,14 @@ use Symfony\Component\Console\Application;
 class MigrateGroupsTest extends \Test\TestCase {
 	/** @var Migration */
 	private Migration $migration;
-	/** @var MigrateGroups */
-	private MigrateGroups $migrateGroupsCommand;
+	private CommandTester $commandTester;
 
 	protected function setUp(): void {
 		$this->migration = $this->createMock(Migration::class);
 
-		$this->groupsCommand = new MigrateGroups($this->migration);
-		$this->groupsCommand->setApplication(new Application());
-		$this->commandTester = new CommandTester($this->groupsCommand);
+		$groupsCommand = new MigrateGroups($this->migration);
+		$groupsCommand->setApplication(new Application());
+		$this->commandTester = new CommandTester($groupsCommand);
 	}
 
 	public function testMigrate(): void {
