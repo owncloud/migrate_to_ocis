@@ -23,16 +23,15 @@ class AssignRoleTest extends \Test\TestCase {
 	private Migration $migration;
 	/** @var ClientService */
 	private ClientService $clientService;
-	/** @var MigrateFiles */
-	private MigrateFiles $migrateFilesCommand;
+	private CommandTester $commandTester;
 
 	protected function setUp(): void {
 		$this->migration = $this->createMock(Migration::class);
 		$this->clientService = $this->createMock(ClientService::class);
 
-		$this->roleCommand = new AssignRole($this->migration, $this->clientService);
-		$this->roleCommand->setApplication(new Application());
-		$this->commandTester = new CommandTester($this->roleCommand);
+		$roleCommand = new AssignRole($this->migration, $this->clientService);
+		$roleCommand->setApplication(new Application());
+		$this->commandTester = new CommandTester($roleCommand);
 	}
 
 	public function testMigrate(): void {

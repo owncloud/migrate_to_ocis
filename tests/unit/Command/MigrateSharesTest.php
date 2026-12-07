@@ -19,15 +19,14 @@ use Symfony\Component\Console\Application;
 class MigrateSharesTest extends \Test\TestCase {
 	/** @var Migration */
 	private Migration $migration;
-	/** @var MigrateShares */
-	private MigrateShares $migrateSharesCommand;
+	private CommandTester $commandTester;
 
 	protected function setUp(): void {
 		$this->migration = $this->createMock(Migration::class);
 
-		$this->sharesCommand = new MigrateShares($this->migration);
-		$this->sharesCommand->setApplication(new Application());
-		$this->commandTester = new CommandTester($this->sharesCommand);
+		$sharesCommand = new MigrateShares($this->migration);
+		$sharesCommand->setApplication(new Application());
+		$this->commandTester = new CommandTester($sharesCommand);
 	}
 
 	public function testMigrate(): void {
